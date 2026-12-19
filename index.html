@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBERPUNK // TEMPLATE STORE</title>
+  <title>OBSIDIAN // WEB STUDIO</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #050508;
-      --bg-panel: #0b0c12;
-      --neon-cyan: #00f3ff;
-      --neon-magenta: #ff007f;
-      --neon-purple: #8b5cf6;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --bg-obsidian: #060608;
+      --bg-surface: #0e0f14;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
     }
 
     * {
@@ -26,31 +26,24 @@
     }
 
     html, body {
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
 
     html[dir="rtl"] body {
-      font-family: 'Cairo', 'Rajdhani', sans-serif;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     }
 
-    .font-display {
-      font-family: 'Orbitron', sans-serif;
+    .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
     }
 
-    html[dir="rtl"] .font-display {
-      font-family: 'Cairo', 'Orbitron', sans-serif;
-    }
-
-    .cyber-grid {
-      background-image:
-        linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 0, 127, 0.05) 1px, transparent 1px);
-      background-size: 40px 40px;
+    html[dir="rtl"] .font-heading {
+      font-family: 'Cairo', 'Space Grotesk', sans-serif;
     }
 
     .stage {
@@ -66,82 +59,70 @@
       display: flex;
     }
 
-    .cyber-card {
-      background: linear-gradient(160deg, rgba(16, 18, 28, 0.96) 0%, rgba(7, 8, 13, 0.98) 100%);
-      border: 1px solid rgba(0, 243, 255, 0.24);
-      box-shadow: 0 0 24px rgba(0, 243, 255, 0.06);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    .studio-card {
+      background: linear-gradient(175deg, rgba(18, 20, 28, 0.95) 0%, rgba(10, 11, 16, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .cyber-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--neon-magenta);
-      box-shadow: 0 0 28px rgba(255, 0, 127, 0.22);
+    .studio-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-amber);
     }
 
-    .cyber-btn {
-      border: 1px solid var(--neon-cyan);
-      background: rgba(0, 243, 255, 0.08);
-      color: var(--neon-cyan);
-      transition: all 0.2s ease;
+    .btn-primary {
+      background-color: var(--accent-amber);
+      color: #060608;
+      transition: background-color 0.2s ease, transform 0.15s ease;
       cursor: pointer;
     }
 
-    .cyber-btn:hover {
-      background: var(--neon-cyan);
-      color: #050508;
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.45);
+    .btn-primary:hover {
+      background-color: #fbbf24;
     }
 
-    .cyber-btn-magenta {
-      border: 1px solid var(--neon-magenta);
-      background: rgba(255, 0, 127, 0.12);
-      color: #ff66b2;
-      transition: all 0.2s ease;
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
     }
 
-    .cyber-btn-magenta:hover {
-      background: var(--neon-magenta);
-      color: #ffffff;
-      box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
-    }
-
-    .neon-text-cyan {
-      text-shadow: 0 0 14px rgba(0, 243, 255, 0.45);
-    }
-
-    .neon-text-magenta {
-      text-shadow: 0 0 14px rgba(255, 0, 127, 0.45);
+    .btn-secondary:hover {
+      border-color: var(--accent-amber);
+      background-color: rgba(245, 158, 11, 0.08);
     }
   </style>
 </head>
-<body class="cyber-grid">
+<body class="bg-[#060608] text-slate-50">
 
   <!-- STAGE 1: WELCOME -->
   <section id="stage-welcome" class="stage active">
     <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-4 flex flex-col justify-between min-h-[100dvh]">
-      <header class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-        <span class="font-display text-xs sm:text-sm tracking-widest text-cyan-400">CYBER // OS v2.6</span>
-        <span class="text-xs sm:text-sm tracking-wider text-pink-500 font-semibold">@_._3r9l</span>
+      <header class="flex items-center justify-between border-b border-white/10 pb-2">
+        <span class="font-heading text-xs sm:text-sm font-bold tracking-widest text-amber-400">ATELIER // WEB</span>
+        <span class="text-xs sm:text-sm text-slate-400">@_._3r9l</span>
       </header>
 
-      <main class="my-auto py-4 sm:py-6 flex flex-col items-center text-center max-w-3xl mx-auto">
-        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-cyan-400 mb-2" data-i18n="welcome_tag">NEXT-GEN DIGITAL ASSETS</p>
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-3 neon-text-cyan" data-i18n="welcome_title">
-          CYBERPUNK TEMPLATE STORE
-        </h1>
-        <p class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mb-6" data-i18n="welcome_sub">
-          High-impact templates engineered for creators, streamers, squads, and digital brands.
+      <main class="my-auto py-4 sm:py-6 max-w-3xl mx-auto text-center">
+        <p class="text-xs uppercase tracking-[0.26em] text-amber-400 font-semibold mb-2" data-i18n="welcome_tag">
+          CUSTOM WEBSITES · FLAT $100
         </p>
-        <button id="btn-enter" onclick="goToStage('language')" class="cyber-btn font-display text-sm sm:text-base font-bold tracking-widest px-8 py-3.5 rounded uppercase" data-i18n="btn_enter">
-          ENTER SYSTEM
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-3 text-white" data-i18n="welcome_title">
+          BESPOKE WEB BUILDS
+        </h1>
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto mb-6" data-i18n="welcome_sub">
+          Fast, responsive websites crafted for brands, creators, and businesses — every website is $100.
+        </p>
+        <button id="btn-enter" onclick="goToStage('language')" class="btn-primary font-heading text-xs sm:text-sm font-bold tracking-widest px-8 py-3.5 rounded-md uppercase" data-i18n="btn_enter">
+          CONTINUE
         </button>
       </main>
 
-      <footer class="border-t border-cyan-500/15 pt-2 flex items-center justify-between text-xs text-gray-400">
-        <span>NODE // 01</span>
-        <span class="text-cyan-400 font-semibold tracking-widest">SYSTEM: ONLINE</span>
+      <footer class="border-t border-white/10 pt-2 flex items-center justify-between text-xs text-slate-400">
+        <span>$100 PER WEBSITE</span>
+        <span class="text-emerald-400 font-semibold tracking-widest">SYSTEM: ONLINE</span>
       </footer>
     </div>
   </section>
@@ -149,40 +130,40 @@
   <!-- STAGE 2: LANGUAGE SELECTOR -->
   <section id="stage-language" class="stage">
     <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-3 flex flex-col justify-between min-h-[100dvh]">
-      <header class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-        <button onclick="goToStage('welcome')" class="text-xs sm:text-sm text-cyan-400 hover:text-pink-400 transition cursor-pointer" data-i18n="back_btn">
+      <header class="flex items-center justify-between border-b border-white/10 pb-2">
+        <button onclick="goToStage('welcome')" class="text-xs sm:text-sm text-amber-400 hover:text-amber-300 transition cursor-pointer" data-i18n="back_btn">
           ← BACK
         </button>
-        <span class="font-display text-xs sm:text-sm tracking-widest text-pink-500">LOCALE // SELECT</span>
+        <span class="font-heading text-xs sm:text-sm font-bold tracking-widest text-slate-400">LANGUAGE</span>
       </header>
 
       <main class="my-auto py-2 sm:py-4 w-full max-w-2xl mx-auto text-center">
-        <p class="text-xs uppercase tracking-[0.25em] text-pink-500 mb-1" data-i18n="lang_tag">LANGUAGE PROTOCOL</p>
-        <h2 class="font-display text-2xl sm:text-4xl font-extrabold mb-4 neon-text-magenta" data-i18n="lang_title">
+        <p class="text-xs uppercase tracking-[0.24em] text-amber-400 font-semibold mb-1" data-i18n="lang_tag">SELECT LANGUAGE</p>
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold mb-4 text-white" data-i18n="lang_title">
           CHOOSE YOUR LANGUAGE
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-          <button onclick="selectLanguage('ar')" class="cyber-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
-            <div class="font-display text-xl sm:text-2xl font-bold text-cyan-400 group-hover:text-pink-400 transition">العربية</div>
-            <div class="text-xs sm:text-sm text-gray-400 mt-1">RTL · Arabic</div>
+          <button onclick="selectLanguage('ar')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+            <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">العربية</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">RTL · العربية</div>
           </button>
 
-          <button onclick="selectLanguage('en')" class="cyber-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
-            <div class="font-display text-xl sm:text-2xl font-bold text-cyan-400 group-hover:text-pink-400 transition">ENGLISH</div>
-            <div class="text-xs sm:text-sm text-gray-400 mt-1">LTR · Global</div>
+          <button onclick="selectLanguage('en')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+            <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">ENGLISH</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">LTR · English</div>
           </button>
 
-          <button onclick="selectLanguage('fr')" class="cyber-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
-            <div class="font-display text-xl sm:text-2xl font-bold text-cyan-400 group-hover:text-pink-400 transition">FRANÇAIS</div>
-            <div class="text-xs sm:text-sm text-gray-400 mt-1">LTR · Français</div>
+          <button onclick="selectLanguage('fr')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+            <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">FRANÇAIS</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">LTR · Français</div>
           </button>
         </div>
       </main>
 
-      <footer class="border-t border-cyan-500/15 pt-2 flex items-center justify-between text-xs text-gray-400">
-        <span>LOCALE // READY</span>
-        <span class="text-cyan-400 font-semibold tracking-widest">SYSTEM: ONLINE</span>
+      <footer class="border-t border-white/10 pt-2 flex items-center justify-between text-xs text-slate-400">
+        <span>READY</span>
+        <span class="text-emerald-400 font-semibold tracking-widest">SYSTEM: ONLINE</span>
       </footer>
     </div>
   </section>
@@ -192,17 +173,17 @@
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-6 flex flex-col justify-between min-h-[100dvh]">
       <div>
         <!-- Compact Top Navbar -->
-        <nav class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-2.5 mb-4">
+        <nav class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 mb-4">
           <div class="flex items-center gap-3">
-            <span class="font-display text-sm sm:text-lg font-black tracking-wider text-cyan-400">CYBER//STORE</span>
-            <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-400">@_._3r9l</span>
+            <span class="font-heading text-sm sm:text-lg font-bold tracking-wider text-white">ATELIER<span class="text-amber-400">.WEB</span></span>
+            <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 text-amber-300">@_._3r9l</span>
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="goToStage('language')" class="cyber-btn text-xs sm:text-sm font-semibold px-3 py-1.5 rounded" data-i18n="change_lang">
+            <button onclick="goToStage('language')" class="btn-secondary text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-md" data-i18n="change_lang">
               LANGUAGE
             </button>
-            <a href="https://instagram.com/_._3r9l" target="_blank" rel="noopener noreferrer" class="cyber-btn-magenta text-xs sm:text-sm font-semibold px-3 py-1.5 rounded inline-block" data-i18n="ig_btn">
+            <a href="https://instagram.com/_._3r9l" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md inline-block" data-i18n="ig_btn">
               INSTAGRAM @_._3r9l
             </a>
           </div>
@@ -211,23 +192,23 @@
         <!-- Store Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-5">
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-pink-500 font-semibold" data-i18n="store_tag">CURATED TEMPLATES</p>
-            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-0.5" data-i18n="store_title">
-              SELECT YOUR TEMPLATE
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-400 font-semibold" data-i18n="store_tag">WEBSITE PACKAGES</p>
+            <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white mt-0.5" data-i18n="store_title">
+              EVERY WEBSITE IS $100
             </h2>
           </div>
-          <p class="text-sm sm:text-base text-gray-300" data-i18n="store_sub">
-            Instant order via Instagram DM (@_._3r9l).
+          <p class="text-sm sm:text-base text-slate-300" data-i18n="store_sub">
+            Order directly on Instagram via @_._3r9l.
           </p>
         </div>
 
-        <!-- 5 Template Cards Grid -->
+        <!-- 5 Website Cards Grid -->
         <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
-      <footer class="mt-8 border-t border-cyan-500/20 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-gray-400">
-        <span>CYBERPUNK TEMPLATE STORE // @_._3r9l</span>
-        <span class="text-cyan-400 font-display font-bold tracking-widest">SYSTEM: ONLINE</span>
+      <footer class="mt-8 border-t border-white/10 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
+        <span>ATELIER WEB // @_._3r9l</span>
+        <span class="text-emerald-400 font-heading font-bold tracking-widest">SYSTEM: ONLINE</span>
       </footer>
     </div>
   </section>
@@ -235,214 +216,30 @@
   <script>
     const translations = {
       en: {
-        welcome_tag: "NEXT-GEN DIGITAL ASSETS",
-        welcome_title: "CYBERPUNK TEMPLATE STORE",
-        welcome_sub: "High-impact templates engineered for creators, streamers, squads, and digital brands.",
-        btn_enter: "ENTER SYSTEM",
+        welcome_tag: "CUSTOM WEBSITES · FLAT $100",
+        welcome_title: "BESPOKE WEB BUILDS",
+        welcome_sub: "Fast, responsive websites crafted for brands, creators, and businesses — every website is $100.",
+        btn_enter: "CONTINUE",
         back_btn: "← BACK",
-        lang_tag: "LANGUAGE PROTOCOL",
+        lang_tag: "SELECT LANGUAGE",
         lang_title: "CHOOSE YOUR LANGUAGE",
         change_lang: "LANGUAGE",
         ig_btn: "INSTAGRAM @_._3r9l",
-        store_tag: "CURATED TEMPLATES",
-        store_title: "SELECT YOUR TEMPLATE",
-        store_sub: "Direct order & custom setup via @_._3r9l on Instagram.",
+        store_tag: "WEBSITE PACKAGES",
+        store_title: "EVERY WEBSITE IS $100",
+        store_sub: "Order directly on Instagram via @_._3r9l.",
         order_cta: "ORDER ON IG",
         cards: [
           {
             badge: "ESPORTS",
-            title: "Squad Roster & Brand Pack",
-            desc: "Clean dark roster cards, match banners, and social kit for competitive teams.",
-            price: "$15"
+            title: "Squad & Tournament Website",
+            desc: "Dedicated team hub featuring roster profiles, match schedules, and announcement sections.",
+            price: "$100"
           },
           {
-            badge: "STREAMING",
-            title: "LIVE Stream Overlay Suite",
-            desc: "Sharp starting soon, BRB, and live stream alert frames built for mobile & desktop.",
-            price: "$12"
+            badge: "CREATOR",
+            title: "Creator & Streamer Hub",
+            desc: "Centralized link hub, live schedule layout, and social showcase built for creators.",
+            price: "$100"
           },
           {
-            badge: "WEB UI",
-            title: "Neon Portfolio Landing Page",
-            desc: "Responsive dark landing layout with smooth sections and fast performance.",
-            price: "$20"
-          },
-          {
-            badge: "SOCIAL",
-            title: "Reels & TikTok Cover Kit",
-            desc: "High-contrast vertical cover templates designed to boost click-through rates.",
-            price: "$10"
-          },
-          {
-            badge: "IDENTITY",
-            title: "Minimal Cyber Logo System",
-            desc: "Crisp vector-style emblem concepts with dark and monochrome variations.",
-            price: "$18"
-          }
-        ]
-      },
-      fr: {
-        welcome_tag: "ACTIFS NUMÉRIQUES NOUVELLE GÉNÉRATION",
-        welcome_title: "BOUTIQUE TEMPLATES CYBERPUNK",
-        welcome_sub: "Templates percutants conçus pour créateurs, streamers, équipes et marques digitales.",
-        btn_enter: "ENTRER DANS LE SYSTÈME",
-        back_btn: "← RETOUR",
-        lang_tag: "PROTOCOLE DE LANGUE",
-        lang_title: "CHOISISSEZ VOTRE LANGUE",
-        change_lang: "LANGUE",
-        ig_btn: "INSTAGRAM @_._3r9l",
-        store_tag: "TEMPLATES SÉLECTIONNÉS",
-        store_title: "CHOISISSEZ VOTRE TEMPLATE",
-        store_sub: "Commande directe et configuration via @_._3r9l sur Instagram.",
-        order_cta: "COMMANDER SUR IG",
-        cards: [
-          {
-            badge: "ESPORTS",
-            title: "Pack Roster & Équipe",
-            desc: "Cartes de joueurs sombres, bannières de match et kit réseaux pour équipes compétitives.",
-            price: "$15"
-          },
-          {
-            badge: "STREAMING",
-            title: "Suite Overlays LIVE",
-            desc: "Écrans de démarrage, pause et alertes live adaptés au mobile et au bureau.",
-            price: "$12"
-          },
-          {
-            badge: "WEB UI",
-            title: "Landing Page Portfolio Néon",
-            desc: "Mise en page sombre responsive avec sections fluides et chargement rapide.",
-            price: "$20"
-          },
-          {
-            badge: "SOCIAL",
-            title: "Kit Couvertures Reels & TikTok",
-            desc: "Modèles verticaux très contrastés conçus pour maximiser l'impact visuel.",
-            price: "$10"
-          },
-          {
-            badge: "IDENTITÉ",
-            title: "Système Logo Cyber Minimal",
-            desc: "Concepts d'emblèmes nets avec variantes sombres et monochromes.",
-            price: "$18"
-          }
-        ]
-      },
-      ar: {
-        welcome_tag: "أصول رقمية للجيل الجديد",
-        welcome_title: "متجر قوالب سايبر بانك",
-        welcome_sub: "قوالب احترافية مصممة لصناع المحتوى، البث المباشر، الفرق التنافسية، والعلامات الرقمية.",
-        btn_enter: "دخول النظام",
-        back_btn: "رجوع →",
-        lang_tag: "بروتوكول اللغة",
-        lang_title: "اختر لغتك",
-        change_lang: "اللغة",
-        ig_btn: "إنستغرام @_._3r9l",
-        store_tag: "قوالب مختارة",
-        store_title: "اختر القالب المناسب لك",
-        store_sub: "الطلب والتخصيص مباشرة عبر @_._3r9l على إنستغرام.",
-        order_cta: "اطلب عبر إنستغرام",
-        cards: [
-          {
-            badge: "رياضات إلكترونية",
-            title: "باقة تشكيلة الفريق والهوية",
-            desc: "بطاقات لاعبين داكنة، بنرات مباريات، وحزمة نشر للفرق التنافسية.",
-            price: "$15"
-          },
-          {
-            badge: "البث المباشر",
-            title: "حزمة إطارات البث المباشر",
-            desc: "شاشات بداية البث، استراحة، وتنبيهات متناسقة للهاتف والكمبيوتر.",
-            price: "$12"
-          },
-          {
-            badge: "واجهات ويب",
-            title: "صفحة هبوط نيون للأعمال",
-            desc: "تصميم داكن متجاوب بالكامل مع أقسام سلسة وأداء سريع.",
-            price: "$20"
-          },
-          {
-            badge: "سوشيال ميديا",
-            title: "أغلفة ريلز وتيك توك",
-            desc: "قوالب عمودية عالية التباين لجذب الانتباه وزيادة التفاعل.",
-            price: "$10"
-          },
-          {
-            badge: "الهوية البصرية",
-            title: "نظام شعارات سايبر بسيط",
-            desc: "تصاميم شعارات واضحة بدون تعقيد مع نسخ داكنة وأحادية اللون.",
-            price: "$18"
-          }
-        ]
-      }
-    };
-
-    let currentLang = "en";
-
-    function goToStage(stageName) {
-      document.querySelectorAll(".stage").forEach((el) => el.classList.remove("active"));
-      const target = document.getElementById(`stage-${stageName}`);
-      if (target) {
-        target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-    }
-
-    function selectLanguage(lang) {
-      currentLang = lang;
-      const htmlEl = document.documentElement;
-      htmlEl.lang = lang;
-      htmlEl.dir = lang === "ar" ? "rtl" : "ltr";
-      applyTranslations();
-      goToStage("store");
-    }
-
-    function applyTranslations() {
-      const dict = translations[currentLang] || translations.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-      renderCards(dict);
-    }
-
-    function renderCards(dict) {
-      const grid = document.getElementById("cards-grid");
-      grid.innerHTML = dict.cards
-        .map(
-          (card, idx) => `
-          <article class="cyber-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-display tracking-wider px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-400/35 text-cyan-300">
-                  0${idx + 1} // ${card.badge}
-                </span>
-                <span class="font-display text-lg font-extrabold text-pink-400">${card.price}</span>
-              </div>
-              <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2">${card.title}</h3>
-              <p class="text-sm sm:text-base text-gray-300 leading-relaxed">${card.desc}</p>
-            </div>
-
-            <div class="mt-5 pt-3 border-t border-cyan-500/15 flex items-center justify-between gap-2">
-              <span class="text-xs text-gray-400">@_._3r9l</span>
-              <a
-                href="https://instagram.com/_._3r9l"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cyber-btn text-xs sm:text-sm font-bold tracking-wider px-4 py-2 rounded inline-block"
-              >
-                ${dict.order_cta}
-              </a>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    applyTranslations();
-  </script>
-</body>
-</html>
