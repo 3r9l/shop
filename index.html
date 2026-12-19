@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3R9L SHOP // WEB STUDIO</title>
+  <title>3R9L SHOP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-obsidian: #060608;
+      --bg-base: #060608;
       --bg-surface: #0e0f14;
       --accent-amber: #f59e0b;
       --accent-emerald: #10b981;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
+      --border-line: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -25,9 +25,10 @@
       padding: 0;
     }
 
-    html, body {
-      background-color: var(--bg-obsidian);
-      color: var(--text-primary);
+    html,
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -46,7 +47,7 @@
       font-family: 'Cairo', 'Space Grotesk', sans-serif;
     }
 
-    @keyframes stageFadeIn {
+    @keyframes stageReveal {
       from {
         opacity: 0;
         transform: translateY(8px);
@@ -58,7 +59,8 @@
     }
 
     @keyframes pulseDot {
-      0%, 100% {
+      0%,
+      100% {
         opacity: 1;
         transform: scale(1);
       }
@@ -88,22 +90,22 @@
 
     .stage.active {
       display: flex !important;
-      animation: stageFadeIn 0.24s ease-out forwards;
+      animation: stageReveal 0.24s ease-out forwards;
     }
 
-    .studio-card {
+    .shop-card {
       background: linear-gradient(175deg, rgba(18, 20, 28, 0.96) 0%, rgba(10, 11, 16, 0.99) 100%);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-line);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .studio-card:hover {
+    .shop-card:hover {
       transform: translateY(-4px);
       border-color: var(--accent-amber);
       box-shadow: 0 12px 28px -12px rgba(245, 158, 11, 0.25);
     }
 
-    .studio-card:active {
+    .shop-card:active {
       transform: translateY(-1px) scale(0.99);
     }
 
@@ -126,8 +128,8 @@
 
     .btn-secondary {
       background-color: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
       cursor: pointer;
     }
@@ -150,12 +152,12 @@
     <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-4 flex flex-col justify-between min-h-[100dvh]">
       <header class="flex items-center justify-between border-b border-white/10 pb-2">
         <span class="font-heading text-xs sm:text-sm font-bold tracking-widest text-amber-400">3R9L SHOP</span>
-        <span class="text-xs sm:text-sm text-slate-400">@_._3r9l</span>
+        <span class="text-xs sm:text-sm text-slate-400">@3r9ool</span>
       </header>
 
       <main class="my-auto py-4 sm:py-6 max-w-3xl mx-auto text-center">
         <p class="text-xs uppercase tracking-[0.26em] text-amber-400 font-semibold mb-2" data-i18n="welcome_tag">
-          3R9L SHOP · CUSTOM WEBSITES · FLAT $100
+          3R9L SHOP · CUSTOM WEBSITES · $100 EACH
         </p>
         <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-3 text-white" data-i18n="welcome_title">
           3R9L SHOP
@@ -195,17 +197,17 @@
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-          <button type="button" onclick="selectLanguage('ar')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+          <button type="button" onclick="selectLanguage('ar')" class="shop-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
             <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">العربية</div>
             <div class="text-xs sm:text-sm text-slate-400 mt-1">RTL · العربية</div>
           </button>
 
-          <button type="button" onclick="selectLanguage('en')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+          <button type="button" onclick="selectLanguage('en')" class="shop-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
             <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">ENGLISH</div>
             <div class="text-xs sm:text-sm text-slate-400 mt-1">LTR · English</div>
           </button>
 
-          <button type="button" onclick="selectLanguage('fr')" class="studio-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
+          <button type="button" onclick="selectLanguage('fr')" class="shop-card rounded-lg p-4 sm:p-5 text-center cursor-pointer group">
             <div class="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-amber-400 transition">FRANÇAIS</div>
             <div class="text-xs sm:text-sm text-slate-400 mt-1">LTR · Français</div>
           </button>
@@ -226,24 +228,22 @@
   <section id="stage-store" class="stage">
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-6 flex flex-col justify-between min-h-[100dvh]">
       <div>
-        <!-- Compact Top Navbar -->
         <nav class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 mb-4">
           <div class="flex items-center gap-3">
             <span class="font-heading text-sm sm:text-lg font-bold tracking-wider text-white">3R9L <span class="text-amber-400">SHOP</span></span>
-            <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 text-amber-300">@_._3r9l</span>
+            <span class="hidden md:inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 text-amber-300">@3r9ool</span>
           </div>
 
           <div class="flex items-center gap-2">
             <button id="btn-change-lang" type="button" onclick="goToStage('language')" class="btn-secondary text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-md" data-i18n="change_lang">
               LANGUAGE
             </button>
-            <a href="https://instagram.com/_._3r9l" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md inline-block" data-i18n="ig_btn">
-              INSTAGRAM @_._3r9l
+            <a href="https://instagram.com/3r9ool" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md inline-block" data-i18n="ig_btn">
+              INSTAGRAM @3r9ool
             </a>
           </div>
         </nav>
 
-        <!-- Store Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-5">
           <div>
             <p class="text-xs uppercase tracking-[0.22em] text-amber-400 font-semibold" data-i18n="store_tag">3R9L SHOP · WEBSITE PACKAGES</p>
@@ -252,16 +252,15 @@
             </h2>
           </div>
           <p class="text-sm sm:text-base text-slate-300" data-i18n="store_sub">
-            Order directly on Instagram via @_._3r9l.
+            Order directly on Instagram via @3r9ool.
           </p>
         </div>
 
-        <!-- 5 Website Cards Grid -->
         <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
       <footer class="mt-8 border-t border-white/10 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
-        <span>3R9L SHOP // @_._3r9l</span>
+        <span>3R9L SHOP // @3r9ool</span>
         <span class="inline-flex items-center gap-1.5 text-emerald-400 font-heading font-bold tracking-widest">
           <span class="status-dot"></span>
           SYSTEM: ONLINE
@@ -273,7 +272,7 @@
   <script>
     const translations = {
       en: {
-        welcome_tag: "3R9L SHOP · CUSTOM WEBSITES · FLAT $100",
+        welcome_tag: "3R9L SHOP · CUSTOM WEBSITES · $100 EACH",
         welcome_title: "3R9L SHOP",
         welcome_sub: "Fast, responsive websites crafted for brands, creators, and businesses — every website is $100.",
         btn_enter: "CONTINUE",
@@ -281,10 +280,10 @@
         lang_tag: "SELECT LANGUAGE",
         lang_title: "CHOOSE YOUR LANGUAGE",
         change_lang: "LANGUAGE",
-        ig_btn: "INSTAGRAM @_._3r9l",
+        ig_btn: "INSTAGRAM @3r9ool",
         store_tag: "3R9L SHOP · WEBSITE PACKAGES",
         store_title: "EVERY WEBSITE IS $100",
-        store_sub: "Order directly on Instagram via @_._3r9l.",
+        store_sub: "Order directly on Instagram via @3r9ool.",
         order_cta: "ORDER ON IG",
         cards: [
           {
@@ -320,7 +319,7 @@
         ]
       },
       fr: {
-        welcome_tag: "3R9L SHOP · SITES WEB SUR MESURE · $100 FIXE",
+        welcome_tag: "3R9L SHOP · SITES WEB SUR MESURE · $100 CHACUN",
         welcome_title: "3R9L SHOP",
         welcome_sub: "Sites rapides et responsives conçus pour marques, créateurs et entreprises — chaque site est à $100.",
         btn_enter: "CONTINUER",
@@ -328,10 +327,10 @@
         lang_tag: "CHOIX DE LANGUE",
         lang_title: "CHOISISSEZ VOTRE LANGUE",
         change_lang: "LANGUE",
-        ig_btn: "INSTAGRAM @_._3r9l",
+        ig_btn: "INSTAGRAM @3r9ool",
         store_tag: "3R9L SHOP · FORMULES SITES WEB",
         store_title: "CHAQUE SITE WEB EST À $100",
-        store_sub: "Commandez directement sur Instagram via @_._3r9l.",
+        store_sub: "Commandez directement sur Instagram via @3r9ool.",
         order_cta: "COMMANDER SUR IG",
         cards: [
           {
@@ -367,7 +366,7 @@
         ]
       },
       ar: {
-        welcome_tag: "3R9L SHOP · مواقع ويب مخصصة · سعر موحد $100",
+        welcome_tag: "3R9L SHOP · مواقع ويب مخصصة · $100 لكل موقع",
         welcome_title: "3R9L SHOP",
         welcome_sub: "مواقع سريعة ومتجاوبة للعلامات التجارية، صناع المحتوى، والأعمال — سعر كل موقع $100.",
         btn_enter: "متابعة",
@@ -375,10 +374,10 @@
         lang_tag: "اختيار اللغة",
         lang_title: "اختر لغتك",
         change_lang: "اللغة",
-        ig_btn: "إنستغرام @_._3r9l",
+        ig_btn: "إنستغرام @3r9ool",
         store_tag: "3R9L SHOP · باقات المواقع",
         store_title: "سعر كل موقع ويب هو $100",
-        store_sub: "اطلب موقعك مباشرة عبر إنستغرام على الحساب @_._3r9l.",
+        store_sub: "اطلب موقعك مباشرة عبر إنستغرام على الحساب @3r9ool.",
         order_cta: "اطلب عبر إنستغرام",
         cards: [
           {
@@ -463,7 +462,7 @@
       grid.innerHTML = dict.cards
         .map(
           (card, idx) => `
-          <article class="studio-card rounded-xl p-5 flex flex-col justify-between">
+          <article class="shop-card rounded-xl p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-xs font-heading tracking-wider px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300">
@@ -476,9 +475,9 @@
             </div>
 
             <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-400">@_._3r9l</span>
+              <span class="text-xs text-slate-400">@3r9ool</span>
               <a
-                href="https://instagram.com/_._3r9l"
+                href="https://instagram.com/3r9ool"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-secondary text-xs sm:text-sm font-semibold px-4 py-2 rounded-md inline-block"
@@ -495,30 +494,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       applyTranslations();
       syncStageVisibility("welcome");
-
-      const enterBtn = document.getElementById("btn-enter");
-      if (enterBtn) {
-        enterBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          goToStage("language");
-        });
-      }
-
-      const backBtn = document.getElementById("btn-back");
-      if (backBtn) {
-        backBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          goToStage("welcome");
-        });
-      }
-
-      const changeLangBtn = document.getElementById("btn-change-lang");
-      if (changeLangBtn) {
-        changeLangBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          goToStage("language");
-        });
-      }
     });
   </script>
 </body>
